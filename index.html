@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pro Investor — Real-Time Stock Ticker</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📈</div>
+      <h1>Pro Investor</h1>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <input id="symbolInput" placeholder="Enter symbol (e.g. AAPL, TSLA)" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <label class="select-wrap">
+        Refresh:
+        <select id="intervalSelect">
+          <option value="5000">5s</option>
+          <option value="15000">15s</option>
+          <option value="30000">30s</option>
+          <option value="60000">60s</option>
+        </select>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="darkToggle" />
+        <span>Dark</span>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="soundToggle" />
+        <span>Alert</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left-panel glass">
+      <div class="header-row">
+        <div>
+          <div class="symbol" id="stockSymbol">—</div>
+          <div class="name" id="stockName">Search a symbol to begin</div>
+        </div>
+
+        <div class="price-box">
+          <div id="priceDisplay" class="price">$0.00</div>
+          <div id="changeDisplay" class="change">0.00 (0.00%)</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta">
+          <div class="label">Prev Close</div>
+          <div id="prevClose" class="value">—</div>
+        </div>
+        <div class="meta">
+          <div class="label">Day High</div>
+          <div id="dayHigh" class="value">—</div>
+        </div>
+        <div class="meta">
+          <div class="label">Day Low</div>
+          <div id="dayLow" class="value">—</div>
+        </div>
+        <div class="meta">
+          <div class="label">Volume</div>
+          <div id="volume" class="value">—</div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <canvas id="priceChart" height="200"></canvas>
+      </div>
+    </section>
+
+    <aside class="right-panel glass">
+      <div class="section-title">Live Ticker</div>
+      <div id="tickerList" class="ticker-list">
+        <!-- recent ticks appended here -->
+      </div>
+
+      <div class="section-title">Latest News</div>
+      <div id="newsList" class="news-list">
+        <p class="muted">News will appear here if available.</p>
+      </div>
+
+      <div class="section-title">Quick Picks</div>
+      <div class="quick-picks">
+        <button class="pill">AAPL</button>
+        <button class="pill">TSLA</button>
+        <button class="pill">MSFT</button>
+        <button class="pill">AMZN</button>
+        <button class="pill">GOOGL</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Data via Yahoo Finance endpoints — for demo/education only.</small>
+  </footer>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
